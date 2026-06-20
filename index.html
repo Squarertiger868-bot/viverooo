@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vivero Yautepec">
+<meta name="theme-color" content="#1a5c1a">
+<title>Vivero Yautepec</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--v:#1a5c1a;--v2:#2d8a2d;--v3:#e8f5e8;--v4:#c8e6c8;--r:#c0392b;--r2:#fdecea;--g:#f4f6f4;--b:#dde8dd;--t:#1a1a1a;--t2:#666}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--g);color:var(--t);font-size:14px}
+.app{display:flex;flex-direction:column;height:100vh;max-width:480px;margin:0 auto;background:#fff;box-shadow:0 0 20px rgba(0,0,0,.08)}
+.hdr{background:var(--v);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo{width:40px;height:40px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.leaf{width:20px;height:26px;background:var(--v);border-radius:50% 50% 45% 45%/60% 60% 40% 40%;position:relative}
+.leaf::after{content:'';width:3px;height:5px;background:#fff;border-radius:50%;position:absolute;top:3px;left:50%;transform:translateX(-50%)}
+.hdr h1{font-size:16px;font-weight:600;letter-spacing:.5px}
+.hdr p{font-size:11px;opacity:.75}
+.nav{display:flex;background:#fff;border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);flex-shrink:0}
+.nav button{flex:1;padding:10px 4px 8px;border:none;background:transparent;color:var(--t2);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:500;position:relative}
+.nav button i{font-size:22px}
+.nav button.active{color:var(--v2)}
+.nav button .bdg{position:absolute;top:6px;right:calc(50% - 14px);background:var(--r);color:#fff;font-size:9px;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.cnt{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.tab{display:none;padding:12px}
+.tab.active{display:block}
+.card{background:#fff;border-radius:12px;border:1px solid var(--b);margin-bottom:12px;overflow:hidden}
+.ch{padding:11px 14px;border-bottom:1px solid var(--b);display:flex;align-items:center;gap:8px;background:var(--v3)}
+.ch i{font-size:17px;color:var(--v)}
+.ch span{font-size:13px;font-weight:600;color:var(--v);flex:1}
+.cb{padding:12px 14px}
+/* periodo */
+.pr{display:flex;gap:6px;margin-bottom:10px}
+.pr button{flex:1;padding:7px;border-radius:8px;border:1px solid var(--b);background:#fff;font-size:12px;font-weight:500;color:var(--t2);cursor:pointer}
+.pr button.active{background:var(--v2);color:#fff;border-color:var(--v2)}
+.fechas{display:flex;gap:8px}
+.fechas>div{flex:1}
+.fechas label{font-size:11px;color:var(--t2);display:block;margin-bottom:3px}
+.fechas input{width:100%;padding:7px 8px;border:1px solid var(--b);border-radius:8px;font-size:13px}
+/* tabla inventario */
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.it{width:100%;border-collapse:collapse;font-size:12px;min-width:360px}
+table.it th{background:var(--v3);color:var(--v);font-weight:600;padding:7px 4px;text-align:center;font-size:11px;border-bottom:2px solid var(--v4);white-space:nowrap}
+table.it th:first-child{text-align:left;padding-left:6px}
+table.it td{padding:4px 3px;border-bottom:1px solid var(--b);vertical-align:middle}
+table.it td:first-child{font-size:12px;font-weight:500;padding-left:6px;min-width:110px}
+table.it td input[type=number]{width:50px;text-align:center;border:1px solid var(--b);border-radius:6px;padding:4px 2px;font-size:13px;background:var(--g)}
+table.it td input[type=number]:focus{outline:none;border-color:var(--v2);background:#fff}
+.emp-i{width:44px!important;border:1px solid #f0d060!important;background:#fffbea!important}
+.vc{text-align:center;font-weight:700;color:var(--v2);font-size:13px}
+.tc{text-align:center;font-weight:700;color:var(--v);font-size:12px;white-space:nowrap}
+.neg{color:var(--r)!important}
+.cr td{background:#f0f8f0;font-size:10px;font-weight:700;color:var(--v);letter-spacing:.5px;padding:4px 6px;text-transform:uppercase}
+table.it tfoot td{background:var(--v3);font-weight:700;color:var(--v);padding:7px 5px;font-size:13px}
+.db{display:inline-block;background:#fff3cd;color:#856404;font-size:9px;padding:1px 4px;border-radius:4px;margin-left:3px;font-weight:600}
+/* corte */
+.corte-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.den-item{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--b)}
+.den-item:last-child{border:none}
+.den-lbl{flex:1;font-size:13px;font-weight:500}
+.den-item input{width:60px;text-align:center;border:1px solid var(--b);border-radius:6px;padding:5px;font-size:14px}
+.den-item input:focus{outline:none;border-color:var(--v2)}
+.den-sub{width:66px;text-align:right;font-size:12px;font-weight:600;color:var(--v)}
+.digital-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--b)}
+.digital-row:last-child{border:none}
+.digital-row label{flex:1;font-size:13px;font-weight:500}
+.digital-row input{width:110px;text-align:right;border:1px solid var(--b);border-radius:8px;padding:6px 8px;font-size:14px}
+.digital-row input:focus{outline:none;border-color:var(--v2)}
+/* cuadre */
+.cuadre-box{border-radius:14px;padding:16px;text-align:center;margin-top:4px;transition:.3s}
+.cuadre-box.cuadrado{background:#e8f5e8;border:2px solid var(--v2)}
+.cuadre-box.falta{background:var(--r2);border:2px solid var(--r)}
+.cuadre-box.sobra{background:#fff8e1;border:2px solid #f9a825}
+.cuadre-icon{font-size:36px;display:block;margin-bottom:6px}
+.cuadre-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.cuadre-monto{font-size:28px;font-weight:700;margin-bottom:4px}
+.cuadre-sub{font-size:12px;opacity:.75}
+.cuadre-box.cuadrado .cuadre-lbl{color:var(--v2)}
+.cuadre-box.cuadrado .cuadre-monto{color:var(--v)}
+.cuadre-box.falta .cuadre-lbl{color:var(--r)}
+.cuadre-box.falta .cuadre-monto{color:var(--r)}
+.cuadre-box.sobra .cuadre-lbl{color:#f57f17}
+.cuadre-box.sobra .cuadre-monto{color:#e65100}
+.totales-row{display:flex;gap:8px;margin-top:10px}
+.tot-pill{flex:1;background:var(--g);border-radius:10px;padding:10px;text-align:center}
+.tot-pill .lbl{font-size:10px;color:var(--t2);margin-bottom:3px}
+.tot-pill .val{font-size:15px;font-weight:700;color:var(--v)}
+/* btns */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:none}
+.bv{background:var(--v2);color:#fff}
+.bo{background:#fff;color:var(--v);border:1px solid var(--v4)}
+.bfull{width:100%;justify-content:center}
+.br{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* alertas */
+.ai{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--r2);border-left:3px solid var(--r);border-radius:0 10px 10px 0;margin-bottom:6px}
+.ai .nom{font-size:13px;font-weight:600;color:#7b1a1a}
+.ai .cant{font-size:12px;color:var(--r)}
+.aok{text-align:center;padding:30px 0;color:var(--v2)}
+.aok i{font-size:40px;display:block;margin-bottom:8px}
+/* precios */
+.pi{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--b)}
+.pi:last-child{border:none}
+.pn{flex:1;font-size:13px;font-weight:500}
+.pinp{width:80px;text-align:right;border:1px solid var(--b);border-radius:8px;padding:6px 8px;font-size:14px;font-weight:600;color:var(--v)}
+.pinp:focus{outline:none;border-color:var(--v2)}
+/* hint */
+.hint{font-size:11px;color:var(--v2);background:var(--v3);border-radius:8px;padding:8px 10px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+/* toast */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:#333;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* section title dentro de card */
+.sec-title{font-size:11px;font-weight:700;color:var(--v);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--v4)}
+.sec-title:first-child{margin-top:0}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+input[type=number]{-moz-appearance:textfield}
+
+/* ===== PRINT ===== */
+@media print{
+  .nav,.br,.hint,.hdr{display:none!important}
+  .app{box-shadow:none;max-width:100%;height:auto}
+  .cnt{overflow:visible;height:auto}
+  body,html{height:auto}
+  .tab{display:none!important}
+  #tab-dia.active{display:block!important}
+  .card{border:1px solid #ccc;border-radius:0;margin-bottom:8px;page-break-inside:avoid}
+  .ch{background:#e8f5e8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table.it th{background:#e8f5e8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:10px;padding:4px}
+  table.it td{font-size:10px;padding:3px 4px}
+  .cr td{background:#f0f8f0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cuadre-box{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <div class="logo"><div class="leaf"></div></div>
+    <div><h1>VIVERO YAUTEPEC</h1><p>Sistema de Inventario</p></div>
+  </div>
+
+  <div class="cnt">
+
+    <!-- ===== TAB PRINCIPAL: DÍA ===== -->
+    <div id="tab-dia" class="tab active">
+
+      <!-- Periodo -->
+      <div class="card">
+        <div class="ch"><i class="ti ti-calendar"></i><span>Periodo</span></div>
+        <div class="cb">
+          <div class="pr">
+            <button class="active" onclick="setPer('dia',this)">Un día</button>
+            <button onclick="setPer('semana',this)">Semana</button>
+          </div>
+          <div class="fechas">
+            <div><label>Fecha inicio</label><input type="date" id="fi"></div>
+            <div id="ffw" style="display:none"><label>Fecha fin</label><input type="date" id="ff"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventario -->
+      <div class="card">
+        <div class="ch"><i class="ti ti-clipboard-list"></i><span>Inventario</span></div>
+        <div class="cb" style="padding-bottom:4px">
+          <div class="hint"><i class="ti ti-info-circle"></i>Escribe II y IF — VTA y Total se calculan solos. Miel tiene columna <strong>Emp🏷️</strong> para descuento empleado.</div>
+        </div>
+        <div class="sc">
+          <table class="it">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>II</th>
+                <th>IF</th>
+                <th>VTA</th>
+                <th style="color:#856404">Emp🏷️</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="inv-body"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="6" style="text-align:right;padding-right:8px;font-size:12px">TOTAL INVENTARIO</td>
+                <td id="gran-total" style="text-align:center">$0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Corte de caja + cuadre -->
+      <div class="card">
+        <div class="ch"><i class="ti ti-cash"></i><span>Corte de caja</span></div>
+        <div class="cb">
+
+          <!-- Cuadre en tiempo real -->
+          <div class="cuadre-box cuadrado" id="cuadre-box">
+            <span class="cuadre-icon" id="cuadre-icon">✅</span>
+            <div class="cuadre-lbl" id="cuadre-lbl">Cuadrado</div>
+            <div class="cuadre-monto" id="cuadre-monto">$0.00</div>
+            <div class="cuadre-sub" id="cuadre-sub">Inventario = Caja</div>
+          </div>
+
+          <div class="totales-row">
+            <div class="tot-pill"><div class="lbl">Inventario</div><div class="val" id="pill-inv">$0.00</div></div>
+            <div class="tot-pill"><div class="lbl">En caja</div><div class="val" id="pill-caja">$0.00</div></div>
+          </div>
+
+          <!-- Billetes -->
+          <div class="sec-title">Billetes</div>
+          <div id="bills"></div>
+
+          <!-- Monedas -->
+          <div class="sec-title">Monedas</div>
+          <div id="coins"></div>
+
+          <!-- Digital -->
+          <div class="sec-title">Tarjeta / Transferencia</div>
+          <div class="digital-row">
+            <label><i class="ti ti-credit-card" style="font-size:15px;vertical-align:middle;margin-right:4px"></i>Tarjeta</label>
+            <input type="number" id="c-tarj" placeholder="$0.00" oninput="calcCorte()">
+          </div>
+          <div class="digital-row">
+            <label><i class="ti ti-building-bank" style="font-size:15px;vertical-align:middle;margin-right:4px"></i>Transferencia</label>
+            <input type="number" id="c-transf" placeholder="$0.00" oninput="calcCorte()">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="br">
+        <button class="btn bo" onclick="imprimir()"><i class="ti ti-printer"></i>Imprimir</button>
+        <button class="btn bo" onclick="limpiar()"><i class="ti ti-refresh"></i>Nuevo día</button>
+      </div>
+    </div>
+
+    <!-- ===== TAB ALERTAS ===== -->
+    <div id="tab-ale" class="tab">
+      <div class="card">
+        <div class="ch"><i class="ti ti-settings"></i><span>Umbral de alerta</span></div>
+        <div class="cb">
+          <div style="display:flex;align-items:center;gap:8px;padding:4px 0">
+            <span style="flex:1;font-size:13px">Avisar cuando IF sea menor a</span>
+            <input type="number" id="umbral" value="5" style="width:56px;text-align:center;border:1px solid var(--b);border-radius:8px;padding:6px" oninput="checkAlertas()">
+            <span style="font-size:12px;color:var(--t2)">piezas</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><i class="ti ti-bell"></i><span>Stock bajo</span></div>
+        <div class="cb" id="ale-list"><div class="aok"><i class="ti ti-circle-check"></i><p>Sin alertas por ahora</p></div></div>
+      </div>
+    </div>
+
+    <!-- ===== TAB PRECIOS ===== -->
+    <div id="tab-prec" class="tab">
+      <div class="card">
+        <div class="ch"><i class="ti ti-tag"></i><span>Modificar precios</span></div>
+        <div class="cb" id="prec-cont"></div>
+      </div>
+      <div class="br">
+        <button class="btn bv bfull" onclick="guardarPrecios()"><i class="ti ti-device-floppy"></i>Guardar precios</button>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class="nav">
+    <button class="active" onclick="showTab('dia',this)"><i class="ti ti-clipboard-list"></i>Inventario</button>
+    <button onclick="showTab('ale',this)"><i class="ti ti-bell"></i><span class="bdg" id="bdg" style="display:none">0</span>Alertas</button>
+    <button onclick="showTab('prec',this)"><i class="ti ti-tag"></i>Precios</button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const BILLS=[1000,500,200,100,50,20];
+const COINS=[10,5,2,1];
+
+let prods=[
+  {cat:'Bebidas',items:[
+    {n:'Paleta',p:25,e:null},
+    {n:'Boing 500 ml',p:20,e:null},
+    {n:'Jarrito Lata y 600',p:15,e:null},
+    {n:'Boing Lata',p:15,e:null},
+    {n:'Mundet Mini',p:10,e:null},
+    {n:'Coca 600 ml',p:25,e:null},
+    {n:'Coca Sin Azúcar',p:15,e:null},
+    {n:'Coca 2 Lt',p:20,e:null},
+    {n:'Agua 1 Lt',p:20,e:null},
+    {n:'Agua 1.5 Lt',p:100,e:null},
+    {n:'Refrescos Varios 600',p:100,e:null},
+    {n:'Lata Mexicola',p:null,e:null},
+  ]},
+  {cat:'Miel y Polen',items:[
+    {n:'Polen',p:100,e:null},
+    {n:'La Cocina (miel)',p:160,e:null},
+    {n:'Perla Miel',p:230,e:null},
+    {n:'Jarabe Miel',p:115,e:null},
+    {n:'Jalea Real',p:15,e:null},
+    {n:'Miel 1 Lt',p:230,e:180},
+    {n:'Miel 1/2 Lt',p:null,e:90},
+  ]},
+  {cat:'Otros',items:[
+    {n:'Minerales',p:null,e:null},
+    {n:'Libros',p:null,e:null},
+  ]},
+];
+
+const fmt=n=>'$'+Number(n||0).toFixed(2);
+const sl=s=>s.replace(/[^a-zA-Z0-9]/g,'-');
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)};
+
+function cargarPrecios(){
+  const s=localStorage.getItem('pv');if(!s)return;
+  const m=JSON.parse(s);
+  prods.forEach(c=>c.items.forEach(p=>{if(m[p.n]!==undefined)p.p=m[p.n]}));
+}
+
+function guardarPrecios(){
+  const m={};
+  prods.forEach(c=>c.items.forEach(p=>{
+    const el=document.getElementById('pp-'+sl(p.n));
+    if(el)p.p=el.value?Number(el.value):null;
+    m[p.n]=p.p;
+  }));
+  localStorage.setItem('pv',JSON.stringify(m));
+  buildInv();
+  toast('✓ Precios guardados');
+}
+
+function buildInv(){
+  const tb=document.getElementById('inv-body');
+  tb.innerHTML='';
+  prods.forEach(cat=>{
+    const cr=tb.insertRow();
+    cr.className='cr';
+    cr.innerHTML=`<td colspan="7">${cat.cat}</td>`;
+    cat.items.forEach(p=>{
+      const id=sl(p.n);
+      const tr=tb.insertRow();
+      tr.innerHTML=`
+        <td>${p.n}${p.e!=null?'<span class="db">desc</span>':''}</td>
+        <td style="text-align:center;color:var(--t2);font-size:11px">${p.p?fmt(p.p):'-'}</td>
+        <td><input type="number" min="0" id="ii-${id}" placeholder="0" oninput="calcRow('${id}')"></td>
+        <td><input type="number" min="0" id="if-${id}" placeholder="0" oninput="calcRow('${id}');checkAlertas()"></td>
+        <td class="vc" id="vta-${id}">-</td>
+        <td>${p.e!=null?`<input type="number" min="0" id="emp-${id}" placeholder="0" class="emp-i" oninput="calcRow('${id}')">`:''}</td>
+        <td class="tc" id="tot-${id}">$0</td>`;
+    });
+  });
+}
+
+function getProd(id){
+  for(const c of prods){const p=c.items.find(x=>sl(x.n)===id);if(p)return p;}
+  return null;
+}
+
+function calcRow(id){
+  const ii=document.getElementById('ii-'+id);
+  const iif=document.getElementById('if-'+id);
+  const emp=document.getElementById('emp-'+id);
+  const vtaEl=document.getElementById('vta-'+id);
+  const totEl=document.getElementById('tot-'+id);
+  if(ii.value===''||iif.value===''){vtaEl.textContent='-';vtaEl.className='vc';totEl.textContent='$0';calcGT();return;}
+  const vta=Number(ii.value)-Number(iif.value);
+  vtaEl.textContent=vta;
+  vtaEl.className=vta<0?'vc neg':'vc';
+  const p=getProd(id);
+  let tot=0;
+  if(vta>0&&p){
+    const ec=emp?Math.min(Number(emp.value)||0,vta):0;
+    tot=(vta-ec)*(p.p||0)+ec*(p.e||p.p||0);
+  }
+  totEl.textContent=fmt(tot<0?0:tot);
+  calcGT();
+}
+
+function calcGT(){
+  let g=0;
+  prods.forEach(c=>c.items.forEach(p=>{
+    const id=sl(p.n);
+    const ii=document.getElementById('ii-'+id);
+    const iif=document.getElementById('if-'+id);
+    const emp=document.getElementById('emp-'+id);
+    if(!ii||!iif||ii.value===''||iif.value==='')return;
+    const vta=Number(ii.value)-Number(iif.value);
+    if(vta>0){
+      const ec=emp?Math.min(Number(emp.value)||0,vta):0;
+      g+=(vta-ec)*(p.p||0)+ec*(p.e||p.p||0);
+    }
+  }));
+  document.getElementById('gran-total').textContent=fmt(g);
+  document.getElementById('pill-inv').textContent=fmt(g);
+  calcCuadre(g);
+}
+
+function buildCorte(){
+  const bc=document.getElementById('bills');bc.innerHTML='';
+  BILLS.forEach(b=>{
+    bc.innerHTML+=`<div class="den-item">
+      <span class="den-lbl">$${b}</span>
+      <input type="number" min="0" id="b-${b}" placeholder="0" oninput="calcCorte()">
+      <span style="font-size:11px;color:var(--t2)">pzas</span>
+      <span class="den-sub" id="sb-${b}">$0</span>
+    </div>`;
+  });
+  const mc=document.getElementById('coins');mc.innerHTML='';
+  COINS.forEach(m=>{
+    mc.innerHTML+=`<div class="den-item">
+      <span class="den-lbl">$${m}</span>
+      <input type="number" min="0" id="m-${m}" placeholder="0" oninput="calcCorte()">
+      <span style="font-size:11px;color:var(--t2)">pzas</span>
+      <span class="den-sub" id="sm-${m}">$0</span>
+    </div>`;
+  });
+}
+
+function calcCorte(){
+  let ef=0;
+  BILLS.forEach(b=>{
+    const c=Number(document.getElementById('b-'+b)?.value)||0;
+    const s=c*b;ef+=s;
+    const el=document.getElementById('sb-'+b);if(el)el.textContent=fmt(s);
+  });
+  COINS.forEach(m=>{
+    const c=Number(document.getElementById('m-'+m)?.value)||0;
+    const s=c*m;ef+=s;
+    const el=document.getElementById('sm-'+m);if(el)el.textContent=fmt(s);
+  });
+  const t=Number(document.getElementById('c-tarj')?.value)||0;
+  const tr=Number(document.getElementById('c-transf')?.value)||0;
+  const total=ef+t+tr;
+  document.getElementById('pill-caja').textContent=fmt(total);
+  // leer inventario actual
+  const inv=parseFloat(document.getElementById('pill-inv').textContent.replace('$','').replace(',',''))||0;
+  calcCuadre(inv,total);
+}
+
+function calcCuadre(inv,caja){
+  if(caja===undefined){
+    // recalcular caja
+    let ef=0;
+    BILLS.forEach(b=>{ef+=(Number(document.getElementById('b-'+b)?.value)||0)*b;});
+    COINS.forEach(m=>{ef+=(Number(document.getElementById('m-'+m)?.value)||0)*m;});
+    const t=Number(document.getElementById('c-tarj')?.value)||0;
+    const tr=Number(document.getElementById('c-transf')?.value)||0;
+    caja=ef+t+tr;
+    document.getElementById('pill-caja').textContent=fmt(caja);
+  }
+  const diff=caja-inv;
+  const box=document.getElementById('cuadre-box');
+  const icon=document.getElementById('cuadre-icon');
+  const lbl=document.getElementById('cuadre-lbl');
+  const monto=document.getElementById('cuadre-monto');
+  const sub=document.getElementById('cuadre-sub');
+
+  box.className='cuadre-box';
+  if(Math.abs(diff)<0.01){
+    box.classList.add('cuadrado');
+    icon.textContent='✅';
+    lbl.textContent='¡Cuadrado!';
+    monto.textContent='$0.00';
+    sub.textContent='El inventario coincide con la caja';
+  } else if(diff<0){
+    box.classList.add('falta');
+    icon.textContent='⚠️';
+    lbl.textContent='Falta en caja';
+    monto.textContent=fmt(Math.abs(diff));
+    sub.textContent=`Inventario $${inv.toFixed(2)} · Caja $${caja.toFixed(2)}`;
+  } else {
+    box.classList.add('sobra');
+    icon.textContent='💰';
+    lbl.textContent='Sobra en caja';
+    monto.textContent=fmt(diff);
+    sub.textContent=`Inventario $${inv.toFixed(2)} · Caja $${caja.toFixed(2)}`;
+  }
+}
+
+function checkAlertas(){
+  const u=Number(document.getElementById('umbral')?.value)||5;
+  const list=document.getElementById('ale-list');
+  const bdg=document.getElementById('bdg');
+  let html='',cnt=0;
+  prods.forEach(c=>c.items.forEach(p=>{
+    const id=sl(p.n);
+    const el=document.getElementById('if-'+id);
+    if(!el||el.value==='')return;
+    const v=Number(el.value);
+    if(v<u){cnt++;html+=`<div class="ai"><span class="nom">${p.n}</span><span class="cant">Solo ${v} en stock</span></div>`;}
+  }));
+  list.innerHTML=html||`<div class="aok"><i class="ti ti-circle-check"></i><p>Todo bien, sin stock bajo</p></div>`;
+  if(cnt>0){bdg.style.display='flex';bdg.textContent=cnt;}else{bdg.style.display='none';}
+}
+
+function buildPrecios(){
+  const c=document.getElementById('prec-cont');c.innerHTML='';
+  prods.forEach(cat=>{
+    const d=document.createElement('div');
+    d.innerHTML=`<div style="font-size:10px;font-weight:700;color:var(--v);letter-spacing:.5px;text-transform:uppercase;padding:6px 0 4px;border-bottom:1px solid var(--v4);margin-bottom:4px">${cat.cat}</div>`;
+    cat.items.forEach(p=>{
+      const id=sl(p.n);
+      const ed=p.e!=null?`<span style="font-size:10px;color:#856404;margin-left:4px">Emp:$${p.e}</span>`:'';
+      d.innerHTML+=`<div class="pi"><span class="pn">${p.n}${ed}</span><div style="display:flex;align-items:center;gap:4px"><span style="font-size:13px;color:var(--t2)">$</span><input type="number" class="pinp" id="pp-${id}" value="${p.p||''}" placeholder="s/p" min="0"></div></div>`;
+    });
+    c.appendChild(d);
+  });
+}
+
+function limpiar(){
+  if(!confirm('¿Limpiar el inventario para un nuevo día?'))return;
+  prods.forEach(c=>c.items.forEach(p=>{
+    const id=sl(p.n);
+    ['ii','if'].forEach(x=>{const el=document.getElementById(x+'-'+id);if(el)el.value='';});
+    const emp=document.getElementById('emp-'+id);if(emp)emp.value='';
+    const v=document.getElementById('vta-'+id);if(v){v.textContent='-';v.className='vc';}
+    const t=document.getElementById('tot-'+id);if(t)t.textContent='$0';
+  }));
+  BILLS.forEach(b=>{const el=document.getElementById('b-'+b);if(el)el.value='';const s=document.getElementById('sb-'+b);if(s)s.textContent='$0';});
+  COINS.forEach(m=>{const el=document.getElementById('m-'+m);if(el)el.value='';const s=document.getElementById('sm-'+m);if(s)s.textContent='$0';});
+  ['c-tarj','c-transf'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('gran-total').textContent='$0.00';
+  document.getElementById('pill-inv').textContent='$0.00';
+  document.getElementById('pill-caja').textContent='$0.00';
+  calcCuadre(0,0);
+  toast('✓ Listo para nuevo día');
+}
+
+function imprimir(){window.print();}
+
+function showTab(t,btn){
+  document.querySelectorAll('.tab').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(t==='ale')checkAlertas();
+  if(t==='prec')buildPrecios();
+}
+
+function setPer(p,btn){
+  document.querySelectorAll('.pr button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('ffw').style.display=p==='semana'?'block':'none';
+}
+
+document.getElementById('fi').value=new Date().toISOString().split('T')[0];
+document.getElementById('ff').value=new Date().toISOString().split('T')[0];
+cargarPrecios();
+buildInv();
+buildCorte();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
